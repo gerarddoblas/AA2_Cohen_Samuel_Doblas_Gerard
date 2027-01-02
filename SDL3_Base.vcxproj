@@ -29,6 +29,7 @@
     <ClCompile Include="source\Jumpy.cpp" />
     <ClCompile Include="source\KnifeThrow.cpp" />
     <ClCompile Include="source\main.cpp" />
+    <ClCompile Include="source\MinigameDrawing.cpp" />
     <ClCompile Include="source\MinigameManager.cpp" />
     <ClCompile Include="source\PhysicsManager.cpp" />
     <ClCompile Include="source\RenderManager.cpp" />

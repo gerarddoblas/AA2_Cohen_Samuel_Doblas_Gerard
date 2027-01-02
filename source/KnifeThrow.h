@@ -1,7 +1,6 @@
 #pragma once
 
 #include "MinigameBase.h"
-#include <array>
 #include <vector>
 
 class KnifeThrow : public MinigameBase
@@ -15,7 +14,7 @@ private:
 	bool _mouseWasDown = false;
 	float _flightProgress = 0.f;
 	std::vector<float> _stuckKnives;
-	std::array<float, 3> _appleAngles{ -1.0f, 1.1f, 3.2f };
+	float _appleAngles[3] = { -1.0f, 1.1f, 3.2f };
 
 public:
 	void Restart() override;

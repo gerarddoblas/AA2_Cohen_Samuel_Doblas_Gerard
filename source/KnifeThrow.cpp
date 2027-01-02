@@ -59,8 +59,15 @@ void KnifeThrow::Update(float deltaTime, float)
 
 	_stuckKnives.push_back(impactAngle);
 	++_score;
-	const bool hitsApple = std::any_of(_appleAngles.begin(), _appleAngles.end(),
-		[impactAngle](float angle) { return MinigameDrawing::AngleDistance(angle, impactAngle) < 0.25f; });
+	bool hitsApple = false;
+	for (float angle : _appleAngles)
+	{
+		if (MinigameDrawing::AngleDistance(angle, impactAngle) < 0.25f)
+		{
+			hitsApple = true;
+			break;
+		}
+	}
 	if (hitsApple)
 		_score += 4;
 

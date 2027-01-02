@@ -1,7 +1,6 @@
 #pragma once
 
 #include "MinigameBase.h"
-#include <array>
 #include <vector>
 
 class Jumpy : public MinigameBase
@@ -23,7 +22,7 @@ private:
 	float _playerX = 680.f;
 	int _playerLane = 7;
 	int _distance = 0;
-	std::array<Lane, 8> _lanes;
+	Lane _lanes[8];
 
 	Lane CreateLane(bool forceSafe = false);
 

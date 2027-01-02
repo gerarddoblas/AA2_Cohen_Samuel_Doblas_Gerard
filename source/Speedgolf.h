@@ -1,7 +1,6 @@
 #pragma once
 
 #include "MinigameBase.h"
-#include <array>
 #include <vector>
 
 class Speedgolf : public MinigameBase
@@ -13,7 +12,7 @@ private:
 		std::vector<SDL_FRect> obstacles;
 	};
 
-	std::array<Level, 4> _levels;
+	Level _levels[4];
 	int _level = 0;
 	int _levelShots = 0;
 	int _totalShots = 0;

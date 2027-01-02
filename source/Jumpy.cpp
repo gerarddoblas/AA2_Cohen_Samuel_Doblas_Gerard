@@ -79,7 +79,7 @@ void Jumpy::Update(float deltaTime, float)
 		_score = _distance;
 	}
 
-	const Lane& currentLane = *(_lanes.begin() + _playerLane);
+	const Lane& currentLane = _lanes[_playerLane];
 	for (const Car& car : currentLane.cars)
 	{
 		if (_playerX + 18.f > car.x && _playerX - 18.f < car.x + car.width)

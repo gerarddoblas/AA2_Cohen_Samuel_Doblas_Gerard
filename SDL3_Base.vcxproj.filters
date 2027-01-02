@@ -27,6 +27,9 @@
     <ClCompile Include="source\KnifeThrow.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="source\MinigameDrawing.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="source\Speedgolf.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

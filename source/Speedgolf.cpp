@@ -4,8 +4,6 @@
 #include "TimeManager.h"
 #include <algorithm>
 #include <cmath>
-#include <iomanip>
-#include <sstream>
 
 void Speedgolf::Restart()
 {
@@ -144,7 +142,9 @@ void Speedgolf::Update(float deltaTime, float now)
 			if (dx * dx + dy * dy < 16.f * 16.f)
 			{
 				_ball = previousPosition;
-				if (std::fabs(_velocity.x) > std::fabs(_velocity.y))
+				const float horizontalSpeed = _velocity.x < 0.f ? -_velocity.x : _velocity.x;
+				const float verticalSpeed = _velocity.y < 0.f ? -_velocity.y : _velocity.y;
+				if (horizontalSpeed > verticalSpeed)
 					_velocity.x *= -0.65f;
 				else
 					_velocity.y *= -0.65f;
@@ -155,7 +155,9 @@ void Speedgolf::Update(float deltaTime, float now)
 		const float friction = std::exp(-0.85f * deltaTime);
 		_velocity.x *= friction;
 		_velocity.y *= friction;
-		if (std::fabs(_velocity.x) < 5.f && std::fabs(_velocity.y) < 5.f)
+		const float horizontalSpeed = _velocity.x < 0.f ? -_velocity.x : _velocity.x;
+		const float verticalSpeed = _velocity.y < 0.f ? -_velocity.y : _velocity.y;
+		if (horizontalSpeed < 5.f && verticalSpeed < 5.f)
 			_velocity = { 0.f, 0.f };
 	}
 
@@ -174,9 +176,10 @@ void Speedgolf::Update(float deltaTime, float now)
 			const float elapsedSeconds = now - _gameStarted;
 			_score = elapsedSeconds < 100.f
 				? static_cast<int>(100000.f - elapsedSeconds * 1000.f) : 0;
-			std::ostringstream elapsedText;
-			elapsedText << std::fixed << std::setprecision(1) << elapsedSeconds;
-			FinishGame("Temps total: " + elapsedText.str() + " s, " +
+			const int elapsedTenths = static_cast<int>(elapsedSeconds * 10.f + 0.5f);
+			const std::string elapsedText = std::to_string(elapsedTenths / 10) + "." +
+				std::to_string(elapsedTenths % 10);
+			FinishGame("Temps total: " + elapsedText + " s, " +
 				std::to_string(_totalShots) + " cops.");
 		}
 	}
