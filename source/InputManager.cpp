@@ -2,6 +2,8 @@
 
 bool InputManager::Listen()
 {
+	_textInput.clear();
+
 	//1) Actualitzar les tecles del frame anterior -> de forma determinista segons estats
 	for (std::unordered_map<Sint32, KeyState>::iterator it = _keyReference.begin();
 		it != _keyReference.end();
@@ -65,6 +67,11 @@ bool InputManager::Listen()
 		else if (event.type == SDL_EVENT_KEY_UP)
 		{
 			_keyReference[event.key.key] = UP;
+		}
+
+		else if (event.type == SDL_EVENT_TEXT_INPUT)
+		{
+			_textInput += event.text.text;
 		}
 	}
 

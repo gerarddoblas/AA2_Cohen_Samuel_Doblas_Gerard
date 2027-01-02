@@ -72,15 +72,20 @@ void RenderManager::RenderScreen()
 	SDL_RenderPresent(_renderer);
 }
 
-void RenderManager::LoadTexture(std::string path)
+void RenderManager::LoadTexture(const std::string path)
 {
 	if (_textures.find(path) != _textures.end())
 		return;
 
-	_textures[path] = IMG_LoadTexture(_renderer, path.c_str());
-	assert(_textures[path]);
-}
+	SDL_Texture* tex = IMG_LoadTexture(_renderer, path.c_str());
+	if (!tex)
+	{
+		SDL_Log("IMG_LoadTexture failed for '%s': %s", path.c_str(), SDL_GetError());
+		assert(false);
+	}
 
+	_textures[path] = tex;
+}
 SDL_Texture* RenderManager::GetTexture(std::string path)
 {
 	if (_textures.find(path) != _textures.end())

@@ -5,7 +5,7 @@
 #include "PhysicsManager.h"
 #include "MainMenu.h"
 #include "Gameplay.h"
-#include "Test.h"
+#include "GameSelectorScene.h"
 #include <cassert>
 
 void Game::Init()
@@ -15,12 +15,12 @@ void Game::Init()
 
 	//Aquí la càrrega de tots els recursos del joc
 	RM->LoadTexture("resources/xd.png");
-	RM->LoadTexture("resources/link_w1020_h107_f10.png");
 	RM->LoadFont("resources/fonts/hyperspace.ttf");
 
 	//Aquí la càrrega de totes les escenes
 	assert(SM.AddScene("MainMenu", new MainMenu()));
 	assert(SM.AddScene("Gameplay", new Gameplay()));
+	assert(SM.AddScene("GameSelector", new GameSelectorScene()));
 
 	assert(SM.InitFirstScene("MainMenu"));
 

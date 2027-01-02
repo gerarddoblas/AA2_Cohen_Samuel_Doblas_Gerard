@@ -38,8 +38,8 @@ private:
 	RenderManager& operator=(const RenderManager&) = delete;
 	~RenderManager();
 
-	SDL_Window* _window;
-	SDL_Renderer* _renderer;
+	SDL_Window* _window = nullptr;
+	SDL_Renderer* _renderer = nullptr;
 	std::map<std::string, SDL_Texture*> _textures;
 	std::map<std::string, TTF_Font*> _fonts;
 

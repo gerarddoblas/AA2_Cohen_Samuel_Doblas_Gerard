@@ -1,28 +1,19 @@
 #pragma once
 
-#include <iostream>
-
 #include "Scene.h"
-#include "Test.h"
-#include "TestPlayer.h"
-#include "TestAnimObject.h"
-#include "TextObject.h"
+#include "MinigameBase.h"
 
 class Gameplay : public Scene
 {
+private:
+	float _lastUpdate = 0.f;
+	MinigameBase* _activeMinigame = nullptr;
+
 public:
 	Gameplay() = default;
 
-	void OnEnter() override
-	{
-		
-		SPAWNER.SpawnObject(new TestAnimObject());
-		_objects.push_back(new TextObject("Hola"));
-	}
-
-	void OnExit() override { Scene::OnExit(); }
-	
-	void Update() override { Scene::Update(); }
-
-	void Render() override { Scene::Render(); }
+	void OnEnter() override;
+	void OnExit() override;
+	void Update() override;
+	void Render() override;
 };

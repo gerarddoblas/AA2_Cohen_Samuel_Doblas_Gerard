@@ -20,26 +20,43 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\AABB.cpp" />
+    <ClCompile Include="source\ColorReflex.cpp" />
+    <ClCompile Include="source\Flap.cpp" />
     <ClCompile Include="source\Game.cpp" />
+    <ClCompile Include="source\GameSelectorScene.cpp" />
+    <ClCompile Include="source\Gameplay.cpp" />
     <ClCompile Include="source\InputManager.cpp" />
+    <ClCompile Include="source\Jumpy.cpp" />
+    <ClCompile Include="source\KnifeThrow.cpp" />
     <ClCompile Include="source\main.cpp" />
+    <ClCompile Include="source\MinigameManager.cpp" />
     <ClCompile Include="source\PhysicsManager.cpp" />
     <ClCompile Include="source\RenderManager.cpp" />
     <ClCompile Include="source\Rigidbody.cpp" />
+    <ClCompile Include="source\Speedgolf.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="MinigameManager.h" />
     <ClInclude Include="source\AABB.h" />
     <ClInclude Include="source\AnimatedImageObject.h" />
     <ClInclude Include="source\AnimatedImageRenderer.h" />
     <ClInclude Include="source\AtomicWrapper.h" />
     <ClInclude Include="source\AudioManager.h" />
     <ClInclude Include="source\Button.h" />
+    <ClInclude Include="source\ColorReflex.h" />
+    <ClInclude Include="source\Flap.h" />
     <ClInclude Include="source\Game.h" />
     <ClInclude Include="source\Gameplay.h" />
+    <ClInclude Include="source\GameSelectorScene.h" />
     <ClInclude Include="source\ImageObject.h" />
     <ClInclude Include="source\ImageRenderer.h" />
     <ClInclude Include="source\InputManager.h" />
     <ClInclude Include="source\MainMenu.h" />
+    <ClInclude Include="source\MinigameBase.h" />
+    <ClInclude Include="source\MinigameDrawing.h" />
+    <ClInclude Include="source\MinigameManager.h" />
+    <ClInclude Include="source\Jumpy.h" />
+    <ClInclude Include="source\KnifeThrow.h" />
     <ClInclude Include="source\Object.h" />
     <ClInclude Include="source\PhysicsManager.h" />
     <ClInclude Include="source\Renderer.h" />
@@ -47,6 +64,7 @@
     <ClInclude Include="source\Rigidbody.h" />
     <ClInclude Include="source\Scene.h" />
     <ClInclude Include="source\SceneManager.h" />
+    <ClInclude Include="source\Speedgolf.h" />
     <ClInclude Include="source\Spawner.h" />
     <ClInclude Include="source\Stream.h" />
     <ClInclude Include="source\Test.h" />
@@ -149,7 +167,9 @@
 xcopy /d /y "$(SolutionDir)\dependencies\SDL_image_3.4.8\lib\$(PlatformTarget)\*.dll" "$(TargetDir)"
 xcopy /d /y "$(SolutionDir)\dependencies\SDL_mixer_3.2.4\lib\$(PlatformTarget)\*.dll" "$(TargetDir)"
 xcopy /d /y "$(SolutionDir)\dependencies\SDL_ttf_3.2.2\lib\$(PlatformTarget)\*.dll" "$(TargetDir)"
-xcopy /d /y "$(SolutionDir)\resources\*.*" "$(TargetDir)\resources\"</Command>
+xcopy /d /y "$(SolutionDir)\resources\*.*" "$(TargetDir)\resources\"
+xcopy /d /y "$(SolutionDir)\resources\fonts\*.*" "$(TargetDir)\resources\fonts\"
+xcopy /d /y "$(SolutionDir)\resources\audio\*.*" "$(TargetDir)\resources\audio\"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -177,7 +197,9 @@ xcopy /d /y "$(SolutionDir)\resources\*.*" "$(TargetDir)\resources\"</Command>
 xcopy /d /y "$(SolutionDir)\dependencies\SDL_image_3.4.8\lib\$(PlatformTarget)\*.dll" "$(TargetDir)"
 xcopy /d /y "$(SolutionDir)\dependencies\SDL_mixer_3.2.4\lib\$(PlatformTarget)\*.dll" "$(TargetDir)"
 xcopy /d /y "$(SolutionDir)\dependencies\SDL_ttf_3.2.2\lib\$(PlatformTarget)\*.dll" "$(TargetDir)"
-xcopy /d /y "$(SolutionDir)\resources\*.*" "$(TargetDir)\resources\"</Command>
+xcopy /d /y "$(SolutionDir)\resources\*.*" "$(TargetDir)\resources\"
+xcopy /d /y "$(SolutionDir)\resources\fonts\*.*" "$(TargetDir)\resources\fonts\"
+xcopy /d /y "$(SolutionDir)\resources\audio\*.*" "$(TargetDir)\resources\audio\"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -203,7 +225,9 @@ xcopy /d /y "$(SolutionDir)\resources\*.*" "$(TargetDir)\resources\"</Command>
 xcopy /d /y "$(SolutionDir)\dependencies\SDL_image_3.4.8\lib\$(PlatformTarget)\*.dll" "$(TargetDir)"
 xcopy /d /y "$(SolutionDir)\dependencies\SDL_mixer_3.2.4\lib\$(PlatformTarget)\*.dll" "$(TargetDir)"
 xcopy /d /y "$(SolutionDir)\dependencies\SDL_ttf_3.2.2\lib\$(PlatformTarget)\*.dll" "$(TargetDir)"
-xcopy /d /y "$(SolutionDir)\resources\*.*" "$(TargetDir)\resources\"</Command>
+xcopy /d /y "$(SolutionDir)\resources\*.*" "$(TargetDir)\resources\"
+xcopy /d /y "$(SolutionDir)\resources\fonts\*.*" "$(TargetDir)\resources\fonts\"
+xcopy /d /y "$(SolutionDir)\resources\audio\*.*" "$(TargetDir)\resources\audio\"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -231,7 +255,9 @@ xcopy /d /y "$(SolutionDir)\resources\*.*" "$(TargetDir)\resources\"</Command>
 xcopy /d /y "$(SolutionDir)\dependencies\SDL_image_3.4.8\lib\$(PlatformTarget)\*.dll" "$(TargetDir)"
 xcopy /d /y "$(SolutionDir)\dependencies\SDL_mixer_3.2.4\lib\$(PlatformTarget)\*.dll" "$(TargetDir)"
 xcopy /d /y "$(SolutionDir)\dependencies\SDL_ttf_3.2.2\lib\$(PlatformTarget)\*.dll" "$(TargetDir)"
-xcopy /d /y "$(SolutionDir)\resources\*.*" "$(TargetDir)\resources\"</Command>
+xcopy /d /y "$(SolutionDir)\resources\*.*" "$(TargetDir)\resources\"
+xcopy /d /y "$(SolutionDir)\resources\fonts\*.*" "$(TargetDir)\resources\fonts\"
+xcopy /d /y "$(SolutionDir)\resources\audio\*.*" "$(TargetDir)\resources\audio\"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
